@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 7 Tuesday Practice Quiz</title>
+<style>
+/* --- Color Variables --- */
+:root {
+/* Default: Dark Theme */
+--bg-color: #2d343e; /* Dark background */
+--container-bg: #3c424f; /* Slightly lighter container */
+--text-color: #e8e6e3; /* Light text */
+--question-text-color: #8ab4f8; /* Light blue for questions */
+--lo-text-color: #b0c4de; /* Lighter blue for learning objective */
+--border-color: #555; /* Darker borders */
+--separator-color: #4a4f5a;
+--label-bg: #454c5a;
+--label-border: #6c757d;
+--label-hover-bg: #525966;
+--label-hover-border: #7a828a;
+--button-bg: #8ab4f8;
+--button-text: #202124;
+--button-hover-bg: #a3c5f9;
+--button-disabled-bg: #5f6368;
+--feedback-correct-bg: #344e41;
+--feedback-correct-text: #c7f9cc;
+--feedback-correct-border: #52b788;
+--feedback-incorrect-bg: #5e2129;
+--feedback-incorrect-text: #f8d7da;
+--feedback-incorrect-border: #a4133c;
+--feedback-rationale-text: #adb5bd; /* Lighter gray for rationale */
+--feedback-source-text: #c7d3e0;
+--feedback-separator: #6c757d;
+--radio-accent: #8ab4f8;
+}
+
+.light-theme {
+    --bg-color: #eef2f7;
+    --container-bg: #ffffff;
+    --text-color: #343a40;
+    --question-text-color: #0056b3;
+    --lo-text-color: #5a6e8a;
+    --border-color: #dee2e6;
+    --separator-color: #e9ecef;
+    --label-bg: #f8f9fa;
+    --label-border: #ced4da;
+    --label-hover-bg: #e2e6ea;
+    --label-hover-border: #adb5bd;
+    --button-bg: #007bff;
+    --button-text: white;
+    --button-hover-bg: #0056b3;
+    --button-disabled-bg: #6c757d;
+    --feedback-correct-bg: #d1e7dd;
+    --feedback-correct-text: #0f5132;
+    --feedback-correct-border: #badbcc;
+    --feedback-incorrect-bg: #f8d7da;
+    --feedback-incorrect-text: #842029;
+    --feedback-incorrect-border: #f5c2c7;
+    --feedback-rationale-text: #495057;
+    --feedback-source-text: #343a40;
+    --feedback-separator: #ccc;
+    --radio-accent: #007bff;
+}
+
+/* --- General Styles --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    line-height: 1.7;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding-bottom: 40px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#theme-toggle-button {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    padding: 8px 12px;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border: 1px solid var(--label-border);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    z-index: 1000;
+     transition: background-color 0.3s, color 0.3s;
+}
+ #theme-toggle-button:hover {
+     opacity: 0.8;
+ }
+
+
+#quiz-container {
+    max-width: 900px;
+    margin: 80px auto 30px auto;
+    background: var(--container-bg);
+    padding: 25px 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.question-block {
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--separator-color);
+    transition: border-color 0.3s;
+}
+
+.question-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 5px;
+}
+
+.learning-objective {
+    font-size: 0.85em;
+    font-style: italic;
+    color: var(--lo-text-color);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--separator-color);
+}
+
+.question-text {
+    font-weight: 600;
+    font-size: 1.1em;
+    margin-bottom: 18px;
+    color: var(--question-text-color);
+    transition: color 0.3s;
+}
+
+.options label {
+    display: block;
+    margin-bottom: 12px;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: 1px solid var(--label-border);
+    background-color: var(--label-bg);
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+.options label:hover {
+    background-color: var(--label-hover-bg);
+    border-color: var(--label-hover-border);
+}
+
+.options input[type="radio"]:checked+span {
+     font-weight: bold;
+     color: var(--question-text-color);
+}
+.options input[type="radio"] {
+    margin-right: 12px;
+    accent-color: var(--radio-accent);
+}
+
+.button-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.check-button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.95em;
+    transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+}
+
+.check-button:hover {
+    opacity: 0.85;
+}
+
+ .check-button:disabled {
+     background-color: var(--button-disabled-bg);
+     cursor: not-allowed;
+     opacity: 0.7;
+ }
+
+.feedback {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 0.95em;
+    display: none;
+    border: 1px solid transparent;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.feedback.correct {
+    background-color: var(--feedback-correct-bg);
+    color: var(--feedback-correct-text);
+    border-color: var(--feedback-correct-border);
+    display: block;
+}
+
+.feedback.incorrect {
+    background-color: var(--feedback-incorrect-bg);
+    color: var(--feedback-incorrect-text);
+    border-color: var(--feedback-incorrect-border);
+    display: block;
+}
+
+.feedback-status {
+     font-weight: bold;
+     font-size: 1.1em;
+     display: block;
+     margin-bottom: 8px;
+}
+
+.feedback-rationale {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--feedback-separator);
+    font-size: 0.9em;
+    color: var(--feedback-rationale-text);
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.feedback-source {
+    margin-top: 10px;
+    font-size: 0.85em;
+    font-style: italic;
+    color: var(--feedback-source-text);
+    background-color: rgba(0,0,0,0.1);
+    padding: 8px;
+    border-radius: 4px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--question-text-color);
+    margin-top: 30px;
+    margin-bottom: 30px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+</style>
+</head>
+<body>
+
+<button id="theme-toggle-button">Toggle Theme</button>
+<h1>Week 7 Tuesday Practice Quiz</h1>
+
+<div id="quiz-container">
+    <!-- Questions will be loaded here by JavaScript -->
+</div>
+
+<script>
+    const quizData = [
+    {
+        learningObjective: "LO 12.1 (IEIs): Recognize the clinical “warning signs” of IEIs and plan an evaluation when an IEI is suspected.",
+        question: "A 2-year-old is brought to his pediatrician for his sixth ear infection in the past 12 months. He has also had two episodes of sinusitis requiring antibiotics. According to the Jeffery Modell Foundation warning signs, which of the following features in this child's history is most suggestive of a possible Inborn Error of Immunity (IEI)?",
+        options: {
+            A: "Two episodes of viral gastroenteritis",
+            B: "A single episode of pneumonia",
+            C: "Four or more new ear infections in one year",
+            D: "A mild rash after his last vaccination"
+        },
+        correctAnswer: "C",
+        rationale: "The clinical warning signs for IEIs in children highlight patterns of recurrent, severe, or unusual infections. Having four or more new ear infections in a year is a specific quantitative criterion that should raise suspicion for an underlying primary immunodeficiency.",
+        source: "'Children: ≥4 new ear infections in a year.' (Introduction to IEIs, Slide 8)"
+    },
+    {
+        learningObjective: "LO 12.1 (IEIs): Recognize the clinical “warning signs” of IEIs and plan an evaluation when an IEI is suspected.",
+        question: "A 45-year-old man presents with his third episode of pneumonia in the last two years. He also reports chronic diarrhea with some weight loss. Which of the following is considered a clinical warning sign for a possible primary immunodeficiency in an adult?",
+        options: {
+            A: "One serious sinus infection in a year",
+            B: "Recurrent herpes labialis (cold sores)",
+            C: "One pneumonia yearly for more than one year",
+            D: "A single episode of deep skin abscess"
+        },
+        correctAnswer: "C",
+        rationale: "While a single episode of pneumonia can occur in immunocompetent adults, having pneumonia on a yearly basis is unusual and meets the criteria for a warning sign of an underlying immunodeficiency. Chronic diarrhea with weight loss is also a listed warning sign.",
+        source: "'Adults: 1 pneumonia yearly for more than 1 year.' (Introduction to IEIs, Slide 9)"
+    },
+    {
+        learningObjective: "LO 12.1 (IEIs): Recognize the clinical “warning signs” of IEIs and plan an evaluation when an IEI is suspected.",
+        question: "A primary care physician suspects a patient may have an IEI based on a history of recurrent infections. After taking a detailed history and performing a physical exam, what is the most appropriate next step in the evaluation plan?",
+        options: {
+            A: "Immediately order whole genome sequencing.",
+            B: "Refer the patient for a bone marrow transplant.",
+            C: "Order a screening laboratory evaluation.",
+            D: "Start empiric broad-spectrum antibiotics."
+        },
+        correctAnswer: "C",
+        rationale: "The evaluation for a suspected IEI should proceed in a stepwise fashion. After the history and physical, the next step is to order first-line screening laboratory tests. These basic tests can be ordered and interpreted in a primary care setting to begin narrowing the differential diagnosis before proceeding to more complex tests or specialist consultation.",
+        source: "'A screening lab evaluation can (and should) be ordered in a primary care setting.' (Introduction to IEIs, Slide 10)"
+    },
+    {
+        learningObjective: "LO 12.2 (IEIs): List the “first line” laboratory tests commonly used to “screen” patients for suspected IEIs. Know the lab tests used in “second-line” evaluations for IEIs.",
+        question: "A 9-month-old boy presents with recurrent bacterial pneumonia and otitis media. A physician orders first-line laboratory tests to screen for an immunodeficiency. Which of the following tests is a crucial component of this initial screen?",
+        options: {
+            A: "Lymphocyte flow cytometry",
+            B: "Mitogen stimulation assays",
+            C: "Complete blood count (CBC) with differential and quantitative immunoglobulins (IgG, IgA, IgM)",
+            D: "Dihydrorhodamine (DHR) test"
+        },
+        correctAnswer: "C",
+        rationale: "The first-line, or basic, screening labs for a suspected IEI include a CBC with differential to evaluate for cytopenias (especially lymphopenia and neutropenia) and quantitative immunoglobulin levels (IgG, IgA, IgM, sometimes IgE) to screen for antibody deficiencies. The other options are considered second-line or more advanced tests.",
+        source: "'Basic – first line – YOU can order and interpret these! • CBC with differential • Immunoglobulin levels (GAME).' (Introduction to IEIs, Slide 12)"
+    },
+    {
+        learningObjective: "LO 12.2 (IEIs): List the “first line” laboratory tests commonly used to “screen” patients for suspected IEIs. Know the lab tests used in “second-line” evaluations for IEIs.",
+        question: "A patient with recurrent pyogenic infections is found to have a normal or elevated serum IgM level, but very low levels of IgG, IgA, and IgE. This specific immunoglobulin pattern is characteristic of which disease phenotype?",
+        options: {
+            A: "SCID",
+            B: "Common variable immunodeficiency (CVID)",
+            C: "Hyper IgM phenotype",
+            D: "Chronic granulomatous disease (CGD)"
+        },
+        correctAnswer: "C",
+        rationale: "The combination of normal or high IgM with low levels of the other isotypes (IgG, IgA, IgE) is the defining laboratory feature of the Hyper IgM phenotype. This pattern points to a defect in immunoglobulin class switching, most commonly due to a defect in CD40L on T cells.",
+        source: "'Normal or elevated IgM, with very low IgG, IgA, IgE – Hyper IgM phenotype.' (Introduction to IEIs, Slide 14)"
+    },
+    {
+        learningObjective: "LO 12.2 (IEIs): List the “first line” laboratory tests commonly used to “screen” patients for suspected IEIs. Know the lab tests used in “second-line” evaluations for IEIs.",
+        question: "A young boy has a history of recurrent abscesses and pneumonia caused by Staphylococcus aureus and Aspergillus. A first-line workup is unremarkable. An immunologist orders a second-line test to evaluate neutrophil function. Which flow cytometry-based assay is the modern standard for diagnosing Chronic Granulomatous Disease (CGD)?",
+        options: {
+            A: "CH50 assay",
+            B: "T-cell receptor excision circle (TREC) analysis",
+            C: "Nitroblue tetrazolium (NBT) test",
+            D: "Dihydrorhodamine (DHR) 123 test"
+        },
+        correctAnswer: "D",
+        rationale: "The DHR test is a second-line, flow cytometry-based functional study used to diagnose CGD. It measures the ability of neutrophils to produce a respiratory burst. In CGD, neutrophils fail to produce this burst, resulting in no shift in the green histogram upon stimulation. The NBT test is an older, historical test for the same condition.",
+        source: "'DHR (dihydrorhodamine) test... The CGD patient has essentially no response.' (Introduction to IEIs, Slide 24) and 'Certain neutrophil function studies (dihydrorhodamine assay for neutrophil oxidative burst).' (Introduction to IEIs, Slide 22)"
+    },
+    {
+        learningObjective: "LO 12.3 (IEIs): Understand the role for genotyping in diagnosis of IEIs, and in detection of the carrier state.",
+        question: "A 30-year-old woman is diagnosed with Common Variable Immunodeficiency (CVID) based on low IgG and IgA levels and a history of recurrent sinopulmonary infections. Why is it important to pursue genotyping for a definitive molecular diagnosis?",
+        options: {
+            A: "To confirm that she is not a carrier of any genetic disease.",
+            B: "Because 'CVID' is a clinical phenotype, not a specific diagnosis, and identifying the underlying gene can guide therapy.",
+            C: "To determine if she is eligible for immunoglobulin replacement therapy.",
+            D: "Because all forms of CVID are treated identically with antibiotics."
+        },
+        correctAnswer: "B",
+        rationale: "CVID is a heterogeneous group of disorders with a similar clinical picture. It is considered a preliminary or working diagnosis. Genotyping is essential to move from a phenotype to a definitive diagnosis. This is clinically important because identifying a specific genetic defect (e.g., in PI3KCD, causing APDS) can open the door to targeted therapies beyond just immunoglobulin replacement.",
+        source: "'Essential for definitive (vs. phenotypic) diagnosis – (‘CVID’ is a phenotype, not at a diagnosis).' (Introduction to IEIs, Slide 28)"
+    },
+    {
+        learningObjective: "LO 12.3 (IEIs): Understand the role for genotyping in diagnosis of IEIs, and in detection of the carrier state.",
+        question: "A family has a son with recurrent infections. Lab testing suggests a Hyper IgM phenotype. Why is genotyping essential for providing effective genetic counseling to this family?",
+        options: {
+            A: "To prove the child is not faking his illness.",
+            B: "To determine the exact level of the patient's IgM.",
+            C: "Because IEIs like Hyper IgM syndrome can have both autosomal and X-linked forms, which have different inheritance patterns and risks.",
+            D: "To ensure the family can join a support group."
+        },
+        correctAnswer: "C",
+        rationale: "Effective genetic counseling relies on knowing the precise mode of inheritance. Many IEIs, including CGD and Hyper IgM syndrome, have multiple genetic causes with different inheritance patterns (X-linked recessive, autosomal recessive, etc.). Genotyping identifies the specific gene and mutation, allowing for accurate risk assessment for future children and identification of carriers in the family.",
+        source: "'Essential for effective genetic counseling – Some IEIs have both autosomal and x-linked forms (e.g., CGD, hyper IgM syndrome).' (Introduction to IEIs, Slide 28)"
+    },
+    {
+        learningObjective: "LO 12.3 (IEIs): Understand the role for genotyping in diagnosis of IEIs, and in detection of the carrier state.",
+        question: "An immunologist has a strong suspicion that a male infant with no B cells has X-linked agammaglobulinemia (XLA). Which of the following would be the most direct and cost-effective genotyping approach to confirm this diagnosis?",
+        options: {
+            A: "Whole genome sequencing",
+            B: "A panel test for all known IEIs",
+            C: "Sequencing of the individual Btk gene",
+            D: "Karyotype analysis"
+        },
+        correctAnswer: "C",
+        rationale: "When there is a strong clinical suspicion for a specific IEI caused by a single gene, the most targeted and efficient approach is to sequence that individual gene. In the case of XLA, the causative gene is Bruton's tyrosine kinase (Btk). Panels or whole exome/genome sequencing are more appropriate when the diagnosis is less clear.",
+        source: "'Genotyping (strong suspicion of what’s wrong) • Individual tests (Btk).' (Introduction to IEIs, Slide 29)"
+    },
+    {
+        learningObjective: "LO 12.4 (IEIs): Recognize pathogenesis, clinical, and lab features of the following major IEIs...",
+        question: "A 1-year-old boy presents with a history of recurrent pneumonia and otitis media caused by encapsulated bacteria like Streptococcus pneumoniae. Laboratory evaluation reveals markedly low levels of all immunoglobulin classes (IgG, IgA, IgM, IgE) and an absence of circulating B cells. T-cell numbers and function are normal. What is the most likely diagnosis?",
+        options: {
+            A: "Severe Combined Immunodeficiency (SCID)",
+            B: "DiGeorge Syndrome",
+            C: "X-linked Agammaglobulinemia (XLA)",
+            D: "Chronic Granulomatous Disease (CGD)"
+        },
+        correctAnswer: "C",
+        rationale: "XLA is caused by a defect in the Btk gene, which is essential for B-cell development. This leads to a profound lack of mature B cells and consequently, a panhypogammaglobulinemia (low levels of all antibodies). Patients are susceptible to recurrent infections with encapsulated bacteria but have intact T-cell immunity for handling other pathogens.",
+        source: "'Low IgG, IgA, IgM, IgE... - X-linked agammaglobulinemia 1 or 2.' (Introduction to IEIs, Slide 14)"
+    },
+    {
+        learningObjective: "LO 12.4 (IEIs): Recognize pathogenesis, clinical, and lab features of the following major IEIs...",
+        question: "A 4-year-old boy has a history of recurrent skin abscesses, suppurative adenitis, and Aspergillus pneumonia. His neutrophils are unable to generate a respiratory burst to kill phagocytosed microbes. What is the most likely diagnosis?",
+        options: {
+            A: "Leukocyte Adhesion Deficiency (LAD)",
+            B: "Chédiak-Higashi syndrome",
+            C: "Wiskott-Aldrich syndrome",
+            D: "Chronic Granulomatous Disease (CGD)"
+        },
+        correctAnswer: "D",
+        rationale: "CGD is a phagocyte deficiency characterized by a defect in the NADPH oxidase enzyme complex. This prevents neutrophils from producing reactive oxygen species (the 'respiratory burst'), impairing their ability to kill catalase-positive organisms like Staphylococcus aureus and Aspergillus. This leads to recurrent life-threatening infections and granuloma formation.",
+        source: "'Phagocyte Deficiency Phenotype... Infections with Aspergillus, Nocardia, Serratia, and Staphylococcus suggest neutrophil dysfunction... CGD...' (Introduction to IEIs, Slide 47)"
+    },
+    {
+        learningObjective: "LO 12.4 (IEIs): Recognize pathogenesis, clinical, and lab features of the following major IEIs...",
+        question: "A male infant presents with the classic triad of thrombocytopenia (with small platelets), eczema, and recurrent infections. Laboratory studies show decreased IgM and elevated IgA and IgE. What is the most likely diagnosis?",
+        options: {
+            A: "Wiskott-Aldrich syndrome",
+            B: "Ataxia-telangiectasia",
+            C: "Hyper IgM syndrome",
+            D: "Selective IgA deficiency"
+        },
+        correctAnswer: "A",
+        rationale: "Wiskott-Aldrich syndrome is an X-linked disorder caused by mutations in the WAS gene. The combination of eczema, microthrombocytopenia (low count of small-sized platelets), and combined immunodeficiency is the characteristic triad for this condition.",
+        source: "'Wiskott-Aldrich syndrome: microthrombocytopenia.' (Introduction to IEIs, Slide 13) and 'Also: Wiskott-Aldrich (microthrombocytopenia).' (Introduction to IEIs, Slide 39)"
+    },
+    {
+        learningObjective: "LO 12.5 (IEIs): Classify the major forms of SCID according to lymphocyte phenotyping (T, B, NK) by flow cytometry...",
+        question: "A 3-month-old male infant presents with failure to thrive, persistent thrush, and Pneumocystis pneumonia. Flow cytometry is performed as part of a workup for Severe Combined Immunodeficiency (SCID). The results show an absence of T cells and NK cells, but a normal number of B cells. What is the expected immunophenotype?",
+        options: {
+            A: "T+ B+ NK+",
+            B: "T- B+ NK-",
+            C: "T- B- NK-",
+            D: "T- B- NK+"
+        },
+        correctAnswer: "B",
+        rationale: "The most common form of SCID is X-linked, caused by a mutation in the IL2RG gene, which encodes the common gamma chain (γc). This protein is a subunit of the receptors for IL-2, IL-4, IL-7, IL-9, IL-15, and IL-21. The lack of IL-7 and IL-15 signaling is critical for T-cell and NK-cell development, respectively, leading to the characteristic T- B+ NK- phenotype.",
+        source: "'T- B+ NK- – IL2RG (common gamma chain, γc) – JAK3.' (Introduction to IEIs, Slide 38)"
+    },
+    {
+        learningObjective: "LO 12.5 (IEIs): Classify the major forms of SCID according to lymphocyte phenotyping (T, B, NK) by flow cytometry...",
+        question: "An infant with SCID is found to have a severe deficiency of T cells, B cells, and NK cells (T- B- NK-). This immunophenotype suggests a metabolic defect affecting all lymphocyte lineages. Which genetic defect is associated with this phenotype?",
+        options: {
+            A: "RAG1 or RAG2 deficiency",
+            B: "IL7RA deficiency",
+            C: "Adenosine deaminase (ADA) deficiency",
+            D: "JAK3 deficiency"
+        },
+        correctAnswer: "C",
+        rationale: "Adenosine deaminase (ADA) deficiency is an autosomal recessive form of SCID. The lack of this enzyme leads to the accumulation of toxic metabolites (deoxyadenosine and dATP) that are particularly harmful to developing lymphocytes, resulting in a profound loss of T cells, B cells, and NK cells.",
+        source: "'T- B- NK- (Metabolic defect) – ADA deficiency.' (Introduction to IEIs, Slide 38)"
+    },
+    {
+        learningObjective: "LO 12.5 (IEIs): Classify the major forms of SCID according to lymphocyte phenotyping (T, B, NK) by flow cytometry...",
+        question: "A form of SCID is characterized by a lack of both T and B cells, but normal numbers and function of NK cells (T- B- NK+). This phenotype is caused by a defect in the machinery responsible for V(D)J recombination. Which of the following genetic defects would result in this immunophenotype?",
+        options: {
+            A: "Common gamma chain (IL2RG) deficiency",
+            B: "Adenosine deaminase (ADA) deficiency",
+            C: "JAK3 deficiency",
+            D: "RAG1 or RAG2 deficiency"
+        },
+        correctAnswer: "D",
+        rationale: "The RAG1 and RAG2 enzymes are essential for initiating V(D)J recombination, the process that generates diversity in T-cell and B-cell receptors. A defect in these genes prevents the development of mature T and B cells. NK cells do not undergo V(D)J recombination and thus develop normally, leading to the T- B- NK+ phenotype.",
+        source: "'T- B- NK+ – RAG1 or RAG2; Artemis.' (Introduction to IEIs, Slide 38)"
+    },
+    {
+        learningObjective: "LO 1 (Inflammation & Repair): List the 5 cardinal signs of inflammation, the etiology of each, and be able to identify them in a clinical setting.",
+        question: "A patient presents with a bacterial infection on his forearm, which appears red and feels warm to the touch. The redness (rubor) and heat (calor) are primarily caused by which vascular change associated with acute inflammation?",
+        options: {
+            A: "Leakage of protein-rich fluid into the tissue",
+            B: "Migration of neutrophils into the tissue",
+            C: "Vasodilation and increased blood flow",
+            D: "Stimulation of local pain receptors"
+        },
+        correctAnswer: "C",
+        rationale: "The first steps in acute inflammation involve vascular changes. Vasodilation of arterioles increases blood flow to the area of injury, and the resulting vascular congestion (stasis) leads to the clinical signs of redness (erythema/rubor) and heat (calor).",
+        source: "'1) Increased blood flow... Vasodilation... Vascular congestion... Clinically results in REDNESS (erythema/rubor) and HEAT (calor).' (Inflammation & Repair, Slide 11)"
+    },
+    {
+        learningObjective: "LO 1 (Inflammation & Repair): List the 5 cardinal signs of inflammation, the etiology of each, and be able to identify them in a clinical setting.",
+        question: "A patient with a sprained ankle develops significant swelling. In the context of the five cardinal signs of inflammation, what is the Latin term for this swelling?",
+        options: {
+            A: "Rubor",
+            B: "Calor",
+            C: "Dolor",
+            D: "Tumor"
+        },
+        correctAnswer: "D",
+        rationale: "The five cardinal signs are rubor (redness), calor (heat), tumor (swelling), dolor (pain), and functio laesa (loss of function). Tumor is the Latin term for swelling, which is caused by the leakage of fluid and proteins from permeable vessels into the extravascular space.",
+        source: "'3) Tumor = swelling.' (Inflammation & Repair, Slide 5) and 'Clinically results in SWELLING (tumor) and possible loss of function.' (Inflammation & Repair, Slide 12)"
+    },
+    {
+        learningObjective: "LO 1 (Inflammation & Repair): List the 5 cardinal signs of inflammation, the etiology of each, and be able to identify them in a clinical setting.",
+        question: "A child with streptococcal pharyngitis complains of a very sore throat and has difficulty swallowing. The pharynx is visibly red and swollen. The difficulty swallowing best represents which of the five cardinal signs of inflammation?",
+        options: {
+            A: "Rubor (redness)",
+            B: "Tumor (swelling)",
+            C: "Dolor (pain)",
+            D: "Functio laesa (loss of function)"
+        },
+        correctAnswer: "D",
+        rationale: "While redness, swelling, and pain are all present, the difficulty swallowing is a direct consequence of the inflammation interfering with the normal action of the pharynx. This represents functio laesa, or loss of function, the fifth cardinal sign.",
+        source: "'5) Functio laesa = loss of function (i.e., difficulty swallowing).' (Inflammation & Repair, Slide 5)"
+    },
+    {
+        learningObjective: "LO 2 (Inflammation & Repair): Compare and contrast acute and chronic inflammation regarding timeline, typical causes, and resolution.",
+        question: "A skin biopsy from an infected wound shows a dense infiltrate composed primarily of neutrophils. This finding is characteristic of which of the following processes?",
+        options: {
+            A: "Acute inflammation",
+            B: "Chronic inflammation",
+            C: "Tissue repair by fibrosis",
+            D: "Granuloma formation"
+        },
+        correctAnswer: "A",
+        rationale: "Acute inflammation is the initial, rapid response to injury and is characterized by the emigration of leukocytes, predominantly neutrophils, from the blood into the tissue. Chronic inflammation is characterized by mononuclear cells (lymphocytes, macrophages, plasma cells).",
+        source: "'Acute Inflammation... Characterized by neutrophils in tissue.' (Inflammation & Repair, Slide 7) and 'Acute inflammation: predominantly neutrophils.' (Inflammation & Repair, Slide 32)"
+    },
+    {
+        learningObjective: "LO 2 (Inflammation & Repair): Compare and contrast acute and chronic inflammation regarding timeline, typical causes, and resolution.",
+        question: "Which of the following best describes the typical cellular infiltrate of chronic inflammation?",
+        options: {
+            A: "Predominantly neutrophils and eosinophils",
+            B: "Predominantly mast cells and basophils",
+            C: "A mixture of lymphocytes, plasma cells, and macrophages",
+            D: "An acellular protein-rich exudate"
+        },
+        correctAnswer: "C",
+        rationale: "In contrast to the neutrophilic infiltrate of acute inflammation, chronic inflammation is defined by the presence of mononuclear cells. This includes lymphocytes and macrophages, which mediate the ongoing inflammatory response, and plasma cells, which produce antibodies.",
+        source: "'Chronic Inflammation... Mononuclear cells predominate (lymphocytes, macrophages, plasma cells).' (Inflammation & Repair, Slide 29)"
+    },
+    {
+        learningObjective: "LO 2 (Inflammation & Repair): Compare and contrast acute and chronic inflammation regarding timeline, typical causes, and resolution.",
+        question: "A patient has a persistent infection with Mycobacterium tuberculosis. The resulting inflammatory response, which has been ongoing for months, is best classified as which of the following?",
+        options: {
+            A: "Acute inflammation",
+            B: "Chronic inflammation",
+            C: "Regeneration",
+            D: "Abscess formation"
+        },
+        correctAnswer: "B",
+        rationale: "Chronic inflammation is a response of prolonged duration (weeks to months to years). It can arise following acute inflammation or begin insidiously. Persistent infections, such as tuberculosis, are a classic cause of chronic inflammation, often leading to granuloma formation.",
+        source: "'Chronic Inflammation... Prolonged duration of weeks to months to years.' and 'Causes of Chronic Inflammation: Infection - Persistent infections.' (Inflammation & Repair, Slides 29 & 30)"
+    },
+    {
+        learningObjective: "LO 3 (Inflammation & Repair): Explain the systemic effects of inflammation.",
+        question: "A patient with a severe bacterial infection develops a fever. This systemic response is primarily mediated by cytokines such as IL-1 and TNF, which stimulate the production of what substance in the hypothalamus?",
+        options: {
+            A: "Prostaglandins",
+            B: "Histamine",
+            C: "Leukotrienes",
+            D: "Bradykinin"
+        },
+        correctAnswer: "A",
+        rationale: "Fever is a hallmark systemic effect of inflammation. Cytokines like IL-1 and TNF act on the hypothalamus to increase the production of prostaglandins (specifically PGE2). Prostaglandins then reset the thermoregulatory set-point to a higher level, resulting in fever.",
+        source: "This is a core concept of fever pathogenesis detailed in 'First AID 2020 edition; pages 206-219 (cellular injury and inflammation)' as cited in the resources. (Inflammation & Repair, Slide 2)"
+    },
+    {
+        learningObjective: "LO 3 (Inflammation & Repair): Explain the systemic effects of inflammation.",
+        question: "In a patient with an inflammatory condition, the erythrocyte sedimentation rate (ESR) is elevated. This is due to an increase in plasma levels of acute phase proteins, particularly one that binds to red blood cells and causes them to form stacks (rouleaux). Which protein is primarily responsible for this effect?",
+        options: {
+            A: "Albumin",
+            B: "Hepcidin",
+            C: "C-reactive protein",
+            D: "Fibrinogen"
+        },
+        correctAnswer: "D",
+        rationale: "During inflammation, the liver produces acute phase proteins. Fibrinogen is one such protein that binds to the surface of red blood cells, neutralizing their surface charges and allowing them to aggregate into stacks called rouleaux. These heavy stacks sediment (fall) more rapidly in a test tube, resulting in an elevated ESR.",
+        source: "'Fibrinogen - Binds to red blood cells, forming stacks of RBCs (rouleaux). - RBC sediment more rapidly. - Therefore the erythrocyte sedimentation rate (ESR).' (Inflammation & Repair, Slide 36)"
+    },
+    {
+        learningObjective: "LO 3 (Inflammation & Repair): Explain the systemic effects of inflammation.",
+        question: "A patient with acute bacterial pneumonia has a white blood cell count of 18,000 cells/μL with 85% neutrophils and 10% band forms. This finding of increased immature neutrophils in the circulation is referred to as:",
+        options: {
+            A: "Lymphocytosis",
+            B: "A left shift",
+            C: "Leukopenia",
+            D: "Eosinophilia"
+        },
+        correctAnswer: "B",
+        rationale: "Leukocytosis, an elevated white blood cell count, is a common systemic effect of inflammation. In acute bacterial infections, there is an increase in neutrophils (neutrophilia). Cytokines stimulate the accelerated release of cells from the bone marrow, including immature forms like band neutrophils. The presence of these immature cells in the peripheral blood is termed a 'left shift'.",
+        source: "'Bacterial infections (Acute)... Accelerated release of cells from the bone marrow... More immature neutrophils in the blood... Called 'left shift'.' (Inflammation & Repair, Slide 37)"
+    },
+    {
+        learningObjective: "LO 4 (Inflammation & Repair): Compare and contrast regeneration and repair.",
+        question: "Following a superficial skin abrasion, the epidermis heals completely, restoring the original structure and function without scarring. This process is best described as:",
+        options: {
+            A: "Repair",
+            B: "Fibrosis",
+            C: "Regeneration",
+            D: "Granulation"
+        },
+        correctAnswer: "C",
+        rationale: "Regeneration is the replacement of damaged tissue with native tissue, leading to a complete return of normal structure and function. This is possible in tissues with high regenerative capacity, such as the labile epithelium of the skin.",
+        source: "'Regeneration = replacement of tissue with native tissue.' (Inflammation & Repair, Slide 41)"
+    },
+    {
+        learningObjective: "LO 4 (Inflammation & Repair): Compare and contrast regeneration and repair.",
+        question: "The liver has a remarkable capacity to heal after partial surgical resection by proliferation of its remaining cells. The liver is classified as which type of tissue based on its regenerative capacity?",
+        options: {
+            A: "Labile",
+            B: "Stable",
+            C: "Permanent",
+            D: "Fibrotic"
+        },
+        correctAnswer: "B",
+        rationale: "Stable tissues consist of cells that are normally quiescent (in the G0 phase of the cell cycle) but can re-enter the cell cycle and proliferate in response to injury. The liver is the classic example of a stable tissue.",
+        source: "'2) Stabile: tissue with quiescent cells but can re-enter the cell cycle to regenerate tissue when necessary. Liver.' (Inflammation & Repair, Slide 41)"
+    },
+    {
+        learningObjective: "LO 4 (Inflammation & Repair): Compare and contrast regeneration and repair.",
+        question: "A 60-year-old man suffers a large myocardial infarction. The damaged heart muscle is replaced by a dense collagenous scar. This outcome occurs because cardiac muscle is what type of tissue?",
+        options: {
+            A: "Labile",
+            B: "Stable",
+            C: "Permanent",
+            D: "Epithelial"
+        },
+        correctAnswer: "C",
+        rationale: "Permanent tissues, such as myocardium and neurons, are terminally differentiated and have essentially no regenerative capacity. Injury to these tissues can only be healed by repair, which is the replacement of damaged tissue with a fibrous scar.",
+        source: "'Repair = replacement of damaged tissue with fibrous scar... Or tissue lacks regenerative capacity. Myocardial infarction.' and '3) Permanent: tissue that lacks reparative potential. Myocardium, neurons.' (Inflammation & Repair, Slide 41)"
+    },
+    {
+        learningObjective: "LO 5 (Inflammation & Repair): List possible abnormalities in tissue repair.",
+        question: "A 22-year-old African American man develops a large, raised, firm scar on his earlobe after a piercing. The scar tissue extends well beyond the boundaries of the original injury. This type of abnormal scarring is known as:",
+        options: {
+            A: "A contracture",
+            B: "An ulcer",
+            C: "Wound dehiscence",
+            D: "A keloid"
+        },
+        correctAnswer: "D",
+        rationale: "A keloid is an abnormality of tissue repair characterized by the accumulation of excessive amounts of collagen, forming a raised scar that grows beyond the borders of the original wound. They are more common in individuals of African descent.",
+        source: "'Keloid: Accumulation of excessive amounts of collagen. Raised scar that grows beyond the boundaries of the original wound. More common in African Americans.' (Inflammation & Repair, Slide 50)"
+    },
+    {
+        learningObjective: "LO 5 (Inflammation & Repair): List possible abnormalities in tissue repair.",
+        question: "An obese patient who recently underwent abdominal surgery experiences a sudden 'popping' sensation during a coughing fit, and examination reveals that the surgical wound has opened. This complication is known as:",
+        options: {
+            A: "Keloid formation",
+            B: "Wound dehiscence",
+            C: "Contracture",
+            D: "Ulceration"
+        },
+        correctAnswer: "B",
+        rationale: "Wound dehiscence is the rupture of a wound, most commonly an abdominal surgical wound. It is often caused by increased pressure on the wound from activities like coughing or vomiting, and is influenced by factors that impair healing, such as infection or poor perfusion.",
+        source: "'Wound dehiscence: Rupture of a wound. Due to increased pressure.' (Inflammation & Repair, Slide 48)"
+    },
+    {
+        learningObjective: "LO 5 (Inflammation & Repair): List possible abnormalities in tissue repair.",
+        question: "A patient with severe burns to the palm of his hand develops a deformity that pulls his fingers into a permanently flexed position, limiting joint movement. This abnormality is an example of:",
+        options: {
+            A: "A keloid",
+            B: "An ulcer",
+            C: "A contracture",
+            D: "Dehiscence"
+        },
+        correctAnswer: "C",
+        rationale: "A contracture is an exaggeration of the normal process of wound contraction. It is common after severe burns and results in deformities of the wound and surrounding tissue that can compromise the movement of joints.",
+        source: "'Contractures are an exaggeration of this process [contraction]... Results in deformities of the wound and surrounding tissue... Can compromise joint movement.' (Inflammation & Repair, Slide 52)"
+    },
+    {
+        learningObjective: "LO 1 (HIV): Describe the pathogenicity and life cycle of Human Immunodeficiency Virus (HIV).",
+        question: "The HIV life cycle involves several key steps that are targets for antiretroviral drugs. The process by which the viral RNA genome is converted into a double-stranded DNA copy within the host cell cytoplasm is catalyzed by which viral enzyme?",
+        options: {
+            A: "Integrase",
+            B: "Protease",
+            C: "Reverse transcriptase",
+            D: "DNA polymerase"
+        },
+        correctAnswer: "C",
+        rationale: "HIV is a retrovirus, meaning its genetic material is RNA. To replicate, it must first convert its RNA into DNA. This is accomplished by the viral enzyme reverse transcriptase, which synthesizes a DNA copy from the RNA template. This step is a primary target for several classes of antiretroviral drugs.",
+        source: "'3. Reverse Transcription.' (HIV and Common Opportunistic Infections, Slide 4)"
+    },
+    {
+        learningObjective: "LO 1 (HIV): Describe the pathogenicity and life cycle of Human Immunodeficiency Virus (HIV).",
+        question: "In addition to the primary CD4 receptor, HIV requires a coreceptor for entry into a host cell. The viral envelope protein gp120 binds to one of two main coreceptors. The coreceptor predominantly used by macrophage-tropic HIV strains is which of the following?",
+        options: {
+            A: "CXCR4",
+            B: "CD8",
+            C: "CCR5",
+            D: "MHC class II"
+        },
+        correctAnswer: "C",
+        rationale: "The two major coreceptors for HIV are CCR5 and CXCR4, both of which are G-protein coupled chemokine receptors. Macrophage-tropic (M-tropic) strains of HIV, which are typically responsible for initial infection, use the CCR5 coreceptor for cell entry.",
+        source: "'Co-receptors: CCR5 (macrophage), CXCR4 (T cells).' (HIV and Common Opportunistic Infections, Slide 8)"
+    },
+    {
+        learningObjective: "LO 1 (HIV): Describe the pathogenicity and life cycle of Human Immunodeficiency Virus (HIV).",
+        question: "After HIV DNA is synthesized in the cytoplasm, it is transported into the nucleus of the host cell. Which viral enzyme is responsible for covalently inserting this viral DNA into the host cell's genome, establishing a permanent, latent infection?",
+        options: {
+            A: "Reverse transcriptase",
+            B: "Integrase",
+            C: "Protease",
+            D: "RNA polymerase"
+        },
+        correctAnswer: "B",
+        rationale: "The integration of the viral DNA into the host chromosome is a critical step for establishing a lifelong infection. This process is catalyzed by the viral enzyme integrase. Once integrated, the viral DNA is known as a provirus and is replicated along with the host cell's DNA.",
+        source: "'4. Integration.' (HIV and Common Opportunistic Infections, Slide 4)"
+    },
+    {
+        learningObjective: "LO 2 (HIV): Recognize signs and symptoms of each stage of HIV.",
+        question: "A 24-year-old man presents with a 5-day history of fever, sore throat, fatigue, and a diffuse maculopapular rash. He reports having unprotected sex with a new partner 3 weeks ago. A 4th generation HIV test is positive. These symptoms are most characteristic of which stage of HIV infection?",
+        options: {
+            A: "Acute HIV infection",
+            B: "Chronic asymptomatic infection",
+            C: "Acquired Immunodeficiency Syndrome (AIDS)",
+            D: "Elite controller status"
+        },
+        correctAnswer: "A",
+        rationale: "Acute HIV infection, or acute retroviral syndrome, occurs 2-4 weeks after initial infection. It is characterized by non-specific, flu-like or mononucleosis-like symptoms including fever, pharyngitis, lymphadenopathy, and rash. This stage is associated with a rapid drop in CD4 count and a very high viral load.",
+        source: "'Acute: Flu-like symptoms, Rapid drop [in CD4], but generally above 200, Rapid Increase [in viral load] - highly transmissible.' (HIV and Opportunistic Infections Handout, Page 1)"
+    },
+    {
+        learningObjective: "LO 2 (HIV): Recognize signs and symptoms of each stage of HIV.",
+        question: "According to the CDC surveillance case definition, a person living with HIV is classified as having Acquired Immunodeficiency Syndrome (AIDS) based on the presence of an AIDS-defining condition or what specific laboratory finding?",
+        options: {
+            A: "A positive HIV antibody test",
+            B: "An HIV viral load >100,000 copies/mL",
+            C: "A CD4+ T-cell count < 200 cells/mm³",
+            D: "A CD4+ to CD8+ T-cell ratio < 1.0"
+        },
+        correctAnswer: "C",
+        rationale: "The diagnosis of AIDS is made in an HIV-positive individual when their immune system becomes severely compromised. This is defined either by the development of one of several specific opportunistic infections or malignancies (AIDS-defining conditions) OR by a laboratory measurement of their CD4+ T-cell count falling below 200 cells/mm³.",
+        source: "'CD4 count < 200 cells/mm³ OR... Presence of an opportunistic infection or other AIDS-defining condition.' (HIV and Common Opportunistic Infections, Slide 15)"
+    },
+    {
+        learningObjective: "LO 2 (HIV): Recognize signs and symptoms of each stage of HIV.",
+        question: "After the initial acute phase, an untreated HIV infection typically enters a prolonged period where the patient has few or no symptoms. During this stage, which of the following best describes the state of viral replication and the CD4 count?",
+        options: {
+            A: "Viral replication ceases and the CD4 count returns to normal.",
+            B: "Viral replication is high and the CD4 count is below 200.",
+            C: "Viral replication continues at a relatively stable, low level, and the CD4 count gradually declines.",
+            D: "The virus is completely cleared from the body."
+        },
+        correctAnswer: "C",
+        rationale: "This is the chronic or clinically latent stage. Although the patient is often asymptomatic, the virus is not dormant. It continues to replicate, primarily in lymphoid tissues, leading to a steady, gradual destruction of CD4+ T-cells over several years. The viral load is relatively stable but not zero, and the CD4 count plateaus for a time before continuing its decline.",
+        source: "'Chronic: Asymptomatic, Plateaus around 200 – 500, Slight increase [in viral load] over time, but relatively stable.' (HIV and Opportunistic Infections Handout, Page 1)"
+    },
+    {
+        learningObjective: "LO 3 (HIV): Identify risk factors, presentation, and treatment of common HIV-associated opportunistic infections.",
+        question: "A 35-year-old woman with AIDS (CD4 count 45 cells/mm³) presents with progressive dyspnea on exertion and a non-productive cough. A chest X-ray shows bilateral interstitial infiltrates. Bronchoalveolar lavage confirms Pneumocystis jirovecii. What is the preferred first-line treatment for this infection?",
+        options: {
+            A: "Azithromycin",
+            B: "Liposomal amphotericin B",
+            C: "Trimethoprim/sulfamethoxazole (TMP/SMX)",
+            D: "Ganciclovir"
+        },
+        correctAnswer: "C",
+        rationale: "Pneumocystis jirovecii pneumonia (PCP) is the most common opportunistic infection in patients with AIDS. The preferred treatment for both mild and severe cases is high-dose trimethoprim/sulfamethoxazole. For moderate to severe cases, corticosteroids are added to reduce inflammation.",
+        source: "'Preferred Therapy [for PCP]: Trimethoprim/sulfamethoxazole.' (HIV and Common Opportunistic Infections, Slide 18)"
+    },
+    {
+        learningObjective: "LO 3 (HIV): Identify risk factors, presentation, and treatment of common HIV-associated opportunistic infections.",
+        question: "A 38-year-old man with a CD4 count of 10 cells/mm³ presents with a seizure. An MRI of the brain reveals multiple ring-enhancing lesions with a predilection for the basal ganglia. He is seropositive for Toxoplasma gondii IgG. What is the most appropriate empiric therapy?",
+        options: {
+            A: "High-dose intravenous acyclovir",
+            B: "Radiation therapy",
+            C: "Amphotericin B plus flucytosine",
+            D: "Pyrimethamine plus sulfadiazine plus leucovorin"
+        },
+        correctAnswer: "D",
+        rationale: "The clinical and radiographic presentation is classic for cerebral toxoplasmosis, which is typically a reactivation of latent infection in severely immunocompromised patients. The preferred empiric treatment is a combination of pyrimethamine and sulfadiazine. Leucovorin is added to prevent pyrimethamine-induced bone marrow suppression.",
+        source: "'Preferred Treatment [for Toxoplasmosis]: Pyrimethamine + sulfadiazine + leucovorin.' (HIV and Common Opportunistic Infections, Slide 23)"
+    },
+    {
+        learningObjective: "LO 3 (HIV): Identify risk factors, presentation, and treatment of common HIV-associated opportunistic infections.",
+        question: "A patient with a CD4 count of 30 cells/mm³ develops fever, night sweats, weight loss, and diarrhea. Blood cultures grow Mycobacterium avium complex (MAC). What is the recommended backbone for treatment of disseminated MAC disease?",
+        options: {
+            A: "Trimethoprim/sulfamethoxazole alone",
+            B: "Isoniazid, rifampin, pyrazinamide, and ethambutol",
+            C: "A macrolide (clarithromycin or azithromycin) plus ethambutol",
+            D: "Fluconazole"
+        },
+        correctAnswer: "C",
+        rationale: "Treatment for disseminated MAC infection requires a multi-drug regimen. The cornerstone, or backbone, of therapy is a macrolide (either clarithromycin or azithromycin) combined with ethambutol. A third or fourth agent (like rifabutin) may be added for severe disease or to prevent resistance.",
+        source: "'Backbone [for MAC Treatment]: Clarithromycin OR Azithromycin PLUS Ethambutol.' (HIV and Common Opportunistic Infections, Slide 34)"
+    },
+    {
+        learningObjective: "LO 4 (HIV): Discuss the role of CD4+ cells in prevention of opportunistic infections and the threshold for administering pharmacological prophylaxis.",
+        question: "A 29-year-old man is newly diagnosed with HIV. His initial CD4+ T-cell count is 175 cells/mm³. In addition to starting antiretroviral therapy, which of the following prophylactic medications should be initiated immediately?",
+        options: {
+            A: "Azithromycin for MAC prophylaxis",
+            B: "Trimethoprim/sulfamethoxazole for PCP prophylaxis",
+            C: "Valganciclovir for CMV prophylaxis",
+            D: "Fluconazole for cryptococcal prophylaxis"
+        },
+        correctAnswer: "B",
+        rationale: "The risk of developing Pneumocystis jirovecii pneumonia (PCP) increases significantly when the CD4 count drops below 200 cells/mm³. Therefore, primary prophylaxis against PCP is indicated for all patients with a CD4 count below this threshold. The preferred agent is trimethoprim/sulfamethoxazole.",
+        source: "'CD4 cell threshold [for PCP]: 200 cells/mcL or < 14%.' (HIV and Common Opportunistic Infections, Slide 17)"
+    },
+    {
+        learningObjective: "LO 4 (HIV): Discuss the role of CD4+ cells in prevention of opportunistic infections and the threshold for administering pharmacological prophylaxis.",
+        question: "A patient with AIDS has a CD4 count of 80 cells/mm³ and is found to be seropositive for Toxoplasma gondii IgG. Which of the following is indicated?",
+        options: {
+            A: "No prophylaxis is needed as he is asymptomatic.",
+            B: "Initiate primary prophylaxis for toxoplasmosis.",
+            C: "Initiate treatment for cerebral toxoplasmosis.",
+            D: "Initiate primary prophylaxis for MAC."
+        },
+        correctAnswer: "B",
+        rationale: "Patients who are latently infected with Toxoplasma gondii (indicated by positive IgG serology) are at high risk of reactivation when their CD4 count falls below 100 cells/mm³. Primary prophylaxis, typically with trimethoprim/sulfamethoxazole (which also covers PCP), is recommended to prevent cerebral toxoplasmosis.",
+        source: "'Prophylaxis (CD4 < 100 + IgG+).' (HIV and Common Opportunistic Infections, Slide 23)"
+    },
+    {
+        learningObjective: "LO 4 (HIV): Discuss the role of CD4+ cells in prevention of opportunistic infections and the threshold for administering pharmacological prophylaxis.",
+        question: "Primary prophylaxis against disseminated Mycobacterium avium complex (MAC) infection is recommended for HIV-infected individuals when their CD4 count falls below what threshold?",
+        options: {
+            A: "200 cells/mm³",
+            B: "150 cells/mm³",
+            C: "100 cells/mm³",
+            D: "50 cells/mm³"
+        },
+        correctAnswer: "D",
+        rationale: "The risk for disseminated MAC disease becomes significant only in patients with very advanced immunosuppression. Prophylaxis, typically with a macrolide like azithromycin, is indicated once the CD4 count drops below 50 cells/mm³.",
+        source: "'MAC Prophylaxis... Indication: CD4 < 50.' (HIV and Common Opportunistic Infections, Slide 33)"
+    },
+    {
+        learningObjective: "LO 1 (Herpesviruses): To briefly review basic virology of herpesviruses.",
+        question: "Herpes simplex virus (HSV), Varicella-zoster virus (VZV), and Cytomegalovirus (CMV) all belong to the Herpesviridae family. Which of the following is a key structural feature common to all these viruses?",
+        options: {
+            A: "Single-stranded RNA genome",
+            B: "Naked, non-enveloped capsid",
+            C: "Double-stranded DNA genome and an outer envelope",
+            D: "Segmented genome"
+        },
+        correctAnswer: "C",
+        rationale: "All members of the Herpesviridae family are large, enveloped viruses with a double-stranded DNA (dsDNA) genome. The viral particle consists of an inner DNA core, a nucleocapsid, a tegument layer, and an outer lipid envelope derived from the host cell.",
+        source: "'Large dsDNA viruses... Four structural features: outer envelope, tegument, nucleocapsid, inner DNA core.' (Herpesvirus Infections, Slide 5)"
+    },
+    {
+        learningObjective: "LO 1 (Herpesviruses): To briefly review basic virology of herpesviruses.",
+        question: "A defining characteristic of all herpesviruses is their ability to establish a lifelong infection in the host. In the case of Herpes Simplex Virus 1 & 2 (HSV-1/2), where does the virus primarily establish latency?",
+        options: {
+            A: "B lymphocytes",
+            B: "Epithelial cells",
+            C: "Neuronal cells of sensory ganglia",
+            D: "Monocytes"
+        },
+        correctAnswer: "C",
+        rationale: "HSV-1 and HSV-2 are neurotropic viruses. After a primary infection of the skin or mucosa, the virus travels up sensory nerves and establishes a latent infection within the neuronal cell bodies of the sensory ganglia (e.g., trigeminal ganglia for oral herpes, sacral ganglia for genital herpes).",
+        source: "'Neurotropic: Infects sensory nerves - latent in ganglion.' (Herpesvirus Infections, Slide 12) and 'In HSV 1/2 neuronal cell is primary latent site.' (Herpesvirus Infections, Slide 8)"
+    },
+    {
+        learningObjective: "LO 1 (Herpesviruses): To briefly review basic virology of herpesviruses.",
+        question: "The herpesvirus family is divided into three subfamilies: Alpha, Beta, and Gamma. Epstein-Barr virus (EBV) and Kaposi sarcoma-associated herpesvirus (HHV-8) are known for their association with neoplastic transformation. To which subfamily do these two viruses belong?",
+        options: {
+            A: "Alpha-herpesvirinae",
+            B: "Beta-herpesvirinae",
+            C: "Gamma-herpesvirinae",
+            D: "Delta-herpesvirinae"
+        },
+        correctAnswer: "C",
+        rationale: "The Gamma-herpesvirinae subfamily includes viruses that are lymphotropic and are associated with malignancies. EBV is linked to various lymphomas and nasopharyngeal carcinoma, while HHV-8 is the causative agent of Kaposi sarcoma. Alpha-herpesviruses (HSV, VZV) are neurotropic, and Beta-herpesviruses (CMV, HHV-6, HHV-7) have a more restricted host range.",
+        source: "'Subfamilies... Gamma – EBV, HHV8.' (Herpesvirus Infections, Slide 8)"
+    },
+    {
+        learningObjective: "LO 2 (Herpesviruses): To describe the primary clinical features and complications of Herpesvirus infections in normal and immunocompromised hosts.",
+        question: "A 4-year-old child presents with fever and painful blisters and ulcers involving the lips, gums, and entire mouth, making it difficult for him to eat or drink. This is his first such episode. This clinical presentation is most characteristic of which of the following?",
+        options: {
+            A: "Recurrent herpes labialis (cold sore)",
+            B: "Primary HSV-1 infection (gingivostomatitis)",
+            C: "Herpes zoster (shingles)",
+            D: "Hand-foot-and-mouth disease"
+        },
+        correctAnswer: "B",
+        rationale: "Primary (first-time) infection with HSV-1 in children often manifests as gingivostomatitis. This is typically more severe than recurrent cold sores and involves widespread painful vesicles and ulcers throughout the oral cavity and on the gums. Dehydration is a common complication.",
+        source: "'Primary: HSV (subtype) 1 Infection... Gingivostomatitis in children - painful blisters/ulcers involving lips/gums/mouth – dehydration.' (Herpesvirus Infections, Slide 14)"
+    },
+    {
+        learningObjective: "LO 2 (Herpesviruses): To describe the primary clinical features and complications of Herpesvirus infections in normal and immunocompromised hosts.",
+        question: "A 70-year-old man who had chickenpox as a child develops a painful, burning, vesicular rash in a dermatomal distribution on his right trunk. What is the most common late complication of this condition?",
+        options: {
+            A: "Bacterial superinfection of the lesions",
+            B: "Disseminated zoster",
+            C: "Postherpetic neuralgia (PHN)",
+            D: "Herpes encephalitis"
+        },
+        correctAnswer: "C",
+        rationale: "The patient has herpes zoster (shingles). Postherpetic neuralgia is the most common late complication, defined as persistent pain in the dermatome that lasts for months or years after the rash has resolved. The risk and severity of PHN increase significantly with age.",
+        source: "'Post Herpetic Neuralgia(PHN): Persisting pain in dermatome after resolution of shingles rash. Most common late complication-occurs in 10-15%.' (Herpesvirus Infections, Slide 31)"
+    },
+    {
+        learningObjective: "LO 2 (Herpesviruses): To describe the primary clinical features and complications of Herpesvirus infections in normal and immunocompromised hosts.",
+        question: "A college student presents with a 2-week history of profound fatigue, fever, sore throat with exudates, and swollen posterior cervical lymph nodes. A Monospot test is negative. Laboratory tests show atypical lymphocytosis. Which infection is the most likely cause of this mononucleosis-like syndrome?",
+        options: {
+            A: "Primary Epstein-Barr Virus (EBV) infection",
+            B: "Primary Cytomegalovirus (CMV) infection",
+            C: "Primary Herpes Simplex Virus 1 (HSV-1) infection",
+            D: "Acute HIV infection"
+        },
+        correctAnswer: "B",
+        rationale: "Both EBV and CMV can cause a mononucleosis syndrome. However, the classic EBV mononucleosis is characterized by a positive heterophile antibody test (Monospot). A mononucleosis-like illness with a negative heterophile antibody test is most commonly caused by primary CMV infection.",
+        source: "'CMV Mononucleosis Syndrome... Atypical lymphocytosis, Negative heterophile Ab... Clinically Mimics EBV Mononucleosis.' (Herpesvirus Infections, Slide 43)"
+    },
+    {
+        learningObjective: "LO 3 (Herpesviruses): To understand the management strategies available for treatment and/or prevention of herpesvirus infections – medications and vaccines (VZV).",
+        question: "A 65-year-old man presents with fever, confusion, and behavioral changes. An MRI shows inflammation localized to the temporal lobe. A lumbar puncture is performed, and CSF analysis reveals elevated RBCs and protein. What is the essential, time-sensitive treatment for this patient's condition?",
+        options: {
+            A: "Oral valacyclovir",
+            B: "Intravenous ganciclovir",
+            C: "Intravenous acyclovir",
+            D: "High-dose corticosteroids"
+        },
+        correctAnswer: "C",
+        rationale: "The presentation is highly suggestive of Herpes Simplex Encephalitis, a life-threatening complication of HSV-1 reactivation. It is a medical emergency. Early treatment with high-dose intravenous acyclovir is critical to reduce the high mortality and morbidity associated with the disease.",
+        source: "'Herpes Encephalitis... RX: Acyclovir IV 10 mg/kg q 8 hours. Mortality: 20% despite treatment.' (Herpesvirus Infections, Slide 21)"
+    },
+    {
+        learningObjective: "LO 3 (Herpesviruses): To understand the management strategies available for treatment and/or prevention of herpesvirus infections – medications and vaccines (VZV).",
+        question: "A 60-year-old healthy woman comes to her physician to discuss prevention of shingles. Which of the following is the currently recommended and most effective vaccine for this purpose?",
+        options: {
+            A: "VARIVAX (live attenuated varicella vaccine)",
+            B: "Zostavax (old live zoster vaccine)",
+            C: "Shingrix (recombinant subunit zoster vaccine)",
+            D: "Acyclovir prophylaxis"
+        },
+        correctAnswer: "C",
+        rationale: "Shingrix is a recombinant subunit vaccine that is highly effective (>90%) in preventing herpes zoster in older adults. It is recommended as a two-dose series for all healthy adults over 50 and for immunocompromised adults over 18. It has replaced the older, less effective live vaccine, Zostavax.",
+        source: "'Prevention of Shingles: Shingrix Vaccine. Recombinant subunit vaccine (with adjuvant)... Provides vigorous immune response... Elderly (70-80yo) have >90% protection.' (Herpesvirus Infections, Slide 33)"
+    },
+    {
+        learningObjective: "LO 3 (Herpesviruses): To understand the management strategies available for treatment and/or prevention of herpesvirus infections – medications and vaccines (VZV).",
+        question: "A patient who recently underwent a bone marrow transplant develops fever and leukopenia. A quantitative PCR of the blood shows a high level of Cytomegalovirus (CMV) DNA. What is the first-line intravenous therapy for CMV disease in this immunocompromised patient?",
+        options: {
+            A: "Acyclovir",
+            B: "Valacyclovir",
+            C: "Ganciclovir",
+            D: "Letermovir"
+        },
+        correctAnswer: "C",
+        rationale: "Ganciclovir (IV) and its oral prodrug valganciclovir are the mainstays of treatment for active CMV disease, such as retinitis, colitis, or pneumonitis, in immunosuppressed patients. Acyclovir has poor activity against CMV. Letermovir is used for CMV prophylaxis, not treatment of active disease.",
+        source: "'Treatment of CMV Infection: Ganciclovir – IV, Valganciclovir – PO.' (Herpesvirus Infections, Slide 49)"
+    },
+    {
+        learningObjective: "LO 4 (Herpesviruses): (Brief overview of MonkeyPox).",
+        question: "During the 2022 global outbreak, what was the primary mode of transmission for Mpox (Monkeypox)?",
+        options: {
+            A: "Respiratory droplets",
+            B: "Contaminated food and water",
+            C: "Mosquito bites",
+            D: "Direct skin-to-skin contact with infected lesions"
+        },
+        correctAnswer: "D",
+        rationale: "While other modes are possible, the primary driver of the 2022 Mpox outbreak was direct, intimate, skin-to-skin contact with the infectious lesions of an infected person, with sexual contact being the most common context.",
+        source: "'Transmission: direct skin to skin contact with infected lesions; In US – primarily genital.' (Herpesvirus Infections, Slide 63)"
+    },
+    {
+        learningObjective: "LO 4 (Herpesviruses): (Brief overview of MonkeyPox).",
+        question: "A patient presents with fever, malaise, and a painful vesicular rash that began in the genital region. Which clinical feature helps distinguish the rash of Mpox from other vesicular diseases like chickenpox?",
+        options: {
+            A: "The rash is completely painless.",
+            B: "All lesions are typically in the same stage of development simultaneously.",
+            C: "The vesicles are often painful and may appear at the site of inoculation.",
+            D: "The rash never progresses to a crusted stage."
+        },
+        correctAnswer: "C",
+        rationale: "The clinical presentation of Mpox includes a flu-like prodrome and a rash. A key feature is that the vesicles are often painful and frequently begin at the site of inoculation (e.g., genital or perianal area in the context of sexual transmission) before potentially spreading.",
+        source: "'Clinical: flu like prodrome and rash often presenting simultaneously -painful vesicles often at inoculation site – ie genital; progresses thru stages to crust.' (Herpesvirus Infections, Slide 63)"
+    },
+    {
+        learningObjective: "LO 4 (Herpesviruses): (Brief overview of MonkeyPox).",
+        question: "A patient with severe Mpox requires antiviral treatment. Which antiviral, originally developed for smallpox, is available for treating Mpox under an Investigational New Drug (IND) protocol?",
+        options: {
+            A: "Acyclovir",
+            B: "Ganciclovir",
+            C: "Tecovirimat (TPOXX)",
+            D: "Oseltamivir"
+        },
+        correctAnswer: "C",
+        rationale: "Tecovirimat (TPOXX) is an antiviral agent that is FDA-approved for the treatment of smallpox. Because Mpox is also an orthopoxvirus, tecovirimat is effective and is the primary agent used for treating severe Mpox disease.",
+        source: "'Rx: ... Tecovirimat (TPOXX) – antiviral for smallpox -also works for Mpox; available with IND.' (Herpesvirus Infections, Slide 66)"
+    }
+];
+
+    const quizContainer = document.getElementById('quiz-container');
+    const themeToggleButton = document.getElementById('theme-toggle-button');
+    const bodyElement = document.body;
+
+    function applyTheme(theme) {
+        if (theme === 'light') {
+            bodyElement.classList.add('light-theme');
+            themeToggleButton.textContent = 'Switch to Dark Mode';
+        } else {
+            bodyElement.classList.remove('light-theme');
+            themeToggleButton.textContent = 'Switch to Light Mode';
+        }
+        localStorage.setItem('quizTheme', theme);
+    }
+
+    function loadQuiz() {
+        quizData.forEach((qData, index) => {
+            const questionBlock = document.createElement('div');
+            questionBlock.classList.add('question-block');
+            questionBlock.id = `q${index}`;
+
+            const loText = document.createElement('div');
+            loText.classList.add('learning-objective');
+            loText.textContent = qData.learningObjective;
+            questionBlock.appendChild(loText);
+
+            const questionText = document.createElement('p');
+            questionText.classList.add('question-text');
+            questionText.innerHTML = `${index + 1}. ${qData.question}`;
+            questionBlock.appendChild(questionText);
+
+            const optionsDiv = document.createElement('div');
+            optionsDiv.classList.add('options');
+
+            for (const optionKey in qData.options) {
+                const optionId = `q${index}_${optionKey}`;
+                const label = document.createElement('label');
+                label.htmlFor = optionId;
+                const radioInput = document.createElement('input');
+                radioInput.type = 'radio';
+                radioInput.name = `q${index}`;
+                radioInput.value = optionKey;
+                radioInput.id = optionId;
+                const labelText = document.createElement('span');
+                labelText.textContent = ` ${optionKey}. ${qData.options[optionKey]}`;
+                label.appendChild(radioInput);
+                label.appendChild(labelText);
+                optionsDiv.appendChild(label);
+            }
+            questionBlock.appendChild(optionsDiv);
+
+            const buttonContainer = document.createElement('div');
+            buttonContainer.classList.add('button-container');
+
+            const checkButton = document.createElement('button');
+            checkButton.textContent = 'Check Answer';
+            checkButton.classList.add('check-button');
+            checkButton.onclick = () => checkAnswer(index);
+            buttonContainer.appendChild(checkButton);
+            
+            questionBlock.appendChild(buttonContainer);
+
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.classList.add('feedback');
+            questionBlock.appendChild(feedbackDiv);
+
+            quizContainer.appendChild(questionBlock);
+        });
+    }
+
+    function checkAnswer(questionIndex) {
+        const questionBlockElement = document.getElementById(`q${questionIndex}`);
+        const selectedRadioButton = questionBlockElement.querySelector('input[type="radio"]:checked');
+
+        if (!selectedRadioButton) {
+            alert("Please select an answer first.");
+            return;
+        }
+
+        const selectedOptionKey = selectedRadioButton.value;
+        const qData = quizData[questionIndex];
+        const feedbackDiv = questionBlockElement.querySelector('.feedback');
+        const correct = selectedOptionKey === qData.correctAnswer;
+
+        let feedbackHTML = '';
+
+        if (correct) {
+            feedbackHTML = `<span class="feedback-status">Correct!</span>`;
+            feedbackDiv.className = 'feedback correct';
+        } else {
+             feedbackHTML = `<span class="feedback-status">Incorrect. The correct answer is ${qData.correctAnswer}.</span>`;
+            feedbackDiv.className = 'feedback incorrect';
+        }
+
+        feedbackHTML += `<div class="feedback-rationale"><strong>Rationale:</strong> ${qData.rationale}</div>`;
+        feedbackHTML += `<div class="feedback-source">${qData.source}</div>`;
+        feedbackDiv.innerHTML = feedbackHTML;
+    }
+
+    themeToggleButton.addEventListener('click', () => {
+        if (bodyElement.classList.contains('light-theme')) {
+            applyTheme('dark');
+        } else {
+            applyTheme('light');
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('quizTheme') || 'dark';
+        applyTheme(savedTheme);
+        loadQuiz();
+    });
+
+</script>
+</body>
+</html>
